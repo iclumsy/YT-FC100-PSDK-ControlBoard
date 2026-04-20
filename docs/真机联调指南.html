@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>真机联调指南 — YT-FC100</title>
+<style>
+:root{--bg:#fff;--card:#f6f8fa;--border:#d0d7de;--text:#1f2328;--heading:#1f2328;--accent:#0969da;--green:#1a7f37;--orange:#9a6700;--red:#cf222e}
+*{margin:0;padding:0;box-sizing:border-box}
+img.doc-img{max-width:100%;border-radius:8px;border:1px solid var(--border);margin:16px 0;display:block}
+.img-caption{text-align:center;color:#656d76;font-size:0.9em;margin-top:-8px;margin-bottom:16px}
+body{font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;background:var(--bg);color:var(--text);line-height:1.8;padding:0}
+.container{max-width:960px;margin:0 auto;padding:40px 24px}
+h1{color:var(--heading);font-size:2em;border-bottom:2px solid var(--accent);padding-bottom:12px;margin-bottom:32px}
+h2{color:var(--accent);font-size:1.5em;margin:40px 0 16px;padding-left:12px;border-left:4px solid var(--accent)}
+h3{color:var(--heading);font-size:1.15em;margin:24px 0 12px}
+p{margin:12px 0}
+.hero{background:linear-gradient(135deg,#eef2ff,#dce4f5);border:1px solid var(--border);border-radius:12px;padding:32px;margin-bottom:32px;text-align:center}
+.hero h1{border:none;margin-bottom:12px;font-size:1.8em}
+.hero p{font-size:1.1em;color:#656d76}
+.card{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:20px;margin:16px 0}
+.highlight{background:#eef1f5;border-left:4px solid var(--accent);padding:16px 20px;margin:16px 0;border-radius:0 8px 8px 0}
+.warn{border-left-color:var(--orange)}
+.danger{border-left-color:var(--red)}
+.success{border-left-color:var(--green)}
+table{width:100%;border-collapse:collapse;margin:16px 0}
+th,td{padding:10px 14px;text-align:left;border:1px solid var(--border)}
+th{background:#eef1f5;color:var(--accent);font-weight:600}
+tr:hover{background:rgba(9,105,218,0.04)}
+code{background:#eef1f5;padding:2px 6px;border-radius:4px;font-family:monospace;font-size:0.9em;color:var(--accent)}
+ol{margin:12px 0 12px 24px}
+ol li{margin:8px 0}
+.checklist{list-style:none;padding:0}
+.checklist li{padding:8px 12px;border:1px solid var(--border);border-radius:6px;margin:6px 0;background:var(--card)}
+.checklist li::before{content:"☐ ";color:var(--accent);font-weight:bold}
+.checklist li.done::before{content:"☑ ";color:var(--green)}
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="hero">
+    <h1>🔧 真机联调指南</h1>
+    <p>硬件集成、上电验证和功能检查清单</p>
+</div>
+
+<h2>一、收口状态总览</h2>
+<img class="doc-img" src="系统架构图.png" alt="系统架构图">
+<p class="img-caption">▲ 当前已收口的完整系统架构</p>
+
+<p>原代码中标注了 <code>YT_CLOSURE_POINT</code> 收口标签，目前已<strong>全部完成</strong>：</p>
+
+<table>
+<tr><th>#</th><th>收口点</th><th>状态</th><th>完成内容</th></tr>
+<tr><td>1</td><td>FINAL_CLOCK_TREE</td><td style="color:var(--green)">✅</td><td>HSE 8MHz → PLL → 168MHz，APB1 42MHz，APB2 84MHz</td></tr>
+<tr><td>2</td><td>FINAL_STARTUP_SEQUENCE</td><td style="color:var(--green)">✅</td><td>HAL_Init → Clock → GPIO → DMA → I2C → UART × 5 → TIM → FreeRTOS</td></tr>
+<tr><td>3</td><td>PCA9685_REAL_IO</td><td style="color:var(--green)">✅</td><td>I2C 初始化 50Hz + 单通道 PWM 写入</td></tr>
+<tr><td>4</td><td>ACTUATOR_OUTPUT_WIRING</td><td style="color:var(--green)">✅</td><td>DoorStateMachine → ServoScheduler → BspPca9685_WriteChannel</td></tr>
+<tr><td>5</td><td>COMM_TASK_REAL_IO</td><td style="color:var(--green)">✅</td><td>DMA 环形缓冲接收 + 半双工灭火弹帧发送</td></tr>
+<tr><td>6</td><td>BOMB_COMMAND_SCOPE</td><td style="color:var(--green)">✅</td><td>全量指令：起爆高度/延时交替发送 + 急停复位帧</td></tr>
+<tr><td>7</td><td>PSDK_PLATFORM_IDENTITY</td><td style="color:var(--green)">✅</td><td>默认设备别名/序列号/挂载位置</td></tr>
+<tr><td>8</td><td>PANEL_FINAL_PRODUCT_FLOW</td><td style="color:var(--green)">✅</td><td>密码重置增强 + editValue 上限保护 + dirty 标志写回闭环</td></tr>
+<tr><td>9</td><td>PSDK_UART_HAL_REAL_IO</td><td style="color:var(--green)">✅</td><td>USART3 阻塞收发，动态波特率同步，替代软缓冲模拟</td></tr>
+<tr><td>10</td><td>PSDK_I2C_HAL_REAL_IO</td><td style="color:var(--green)">✅</td><td>I2C1 真实 Master 读写，7-bit 地址自动左移</td></tr>
+<tr><td>11</td><td>PSDK_POWER_STATE_REAL_SYNC</td><td style="color:var(--green)">✅</td><td>DJI 高功率申请接口对接 + 挂载状态推断</td></tr>
+<tr><td>12</td><td>FINAL_TIMEBASE</td><td style="color:var(--green)">✅</td><td>TIM1 硬件定时器 10ms 中断 + WFI 低功耗等待（替代 SysTick 轮询）</td></tr>
+</table>
+
+<h2>二、上电自检流程</h2>
+<ol>
+    <li><strong>观察心跳 LED（PD13）</strong> — 应该以 10ms 间隔闪烁。如果不闪 → 检查时钟配置或 main 进入 while(1)</li>
+    <li><strong>检查 TM1637 显示</strong> — 上电后数码管应显示默认画面（dA0000）。不亮 → 检查 PB8/PB9 接线</li>
+    <li><strong>检查调试串口</strong> — PA2(TX) 连接 USB-TTL 查看启动日志</li>
+    <li><strong>检查 PCA9685</strong> — 上电后所有舵机应归位到关闭角（6°）。不动 → 检查 I2C 地址和舵机供电</li>
+    <li><strong>检查 PSDK 链路</strong> — 遥控器屏幕出现 Widget 控件页面。无控件 → 检查 CP2102 接线和 PSDK App 配置</li>
+</ol>
+
+<h2>三、功能验证清单</h2>
+
+<h3>3.1 基础硬件</h3>
+<ul class="checklist">
+    <li>心跳 LED 正常闪烁</li>
+    <li>TM1637 数码管正常显示</li>
+    <li>面板 4 个按键响应正确</li>
+    <li>PCA9685 上电全通道归位</li>
+    <li>调试串口有日志输出</li>
+</ul>
+
+<h3>3.2 舱门控制</h3>
+<ul class="checklist">
+    <li>Widget "投弹解锁"→"单发投弹"：1 个舱门打开→保持→自动关闭</li>
+    <li>连续投弹：按间隔逐门打开</li>
+    <li>全开仓门：16 门同时打开</li>
+    <li>全关/复位：所有门关闭 + 清除队列</li>
+    <li>急停：立即关闭所有门，后续操作被锁死直到重新解锁</li>
+</ul>
+
+<h3>3.3 灭火弹串口</h3>
+<ul class="checklist">
+    <li>USART1 半双工正常收发</li>
+    <li>灭火弹回包能正确解析（校验和通过）</li>
+    <li>高度回报帧能正确发送</li>
+</ul>
+
+<h3>3.4 高度源</h3>
+<ul class="checklist">
+    <li>外部测距模块数据正常读取（UART4）</li>
+    <li>飞控气压计高度正常订阅（PSDK FC Subscription）</li>
+    <li>Widget 下拉菜单切换高度源后，浮窗显示跟随变化</li>
+</ul>
+
+<h3>3.5 参数管理</h3>
+<ul class="checklist">
+    <li>Widget 修改参数后 EEPROM 写入（低频后台）</li>
+    <li>断电重启后参数恢复正确</li>
+    <li>新 EEPROM（全 0xFF）不覆盖默认参数</li>
+    <li>面板修改参数后能写回 ControlApp</li>
+</ul>
+
+<h2>四、常见问题排查</h2>
+<table>
+<tr><th>现象</th><th>可能原因</th><th>排查方法</th></tr>
+<tr><td>LED 不闪</td><td>时钟配置失败</td><td>检查 HSE 晶振是否焊接，测 8MHz 信号</td></tr>
+<tr><td>舵机不动</td><td>PCA9685 I2C 不通</td><td>示波器抓 PB6/PB7 波形，确认地址 0x40</td></tr>
+<tr><td>Widget 不出现</td><td>PSDK 链路断</td><td>检查 CP2102 TX/RX 是否交叉接线</td></tr>
+<tr><td>灭火弹无回包</td><td>半双工方向</td><td>确认发送后切回接收态</td></tr>
+<tr><td>参数丢失</td><td>EEPROM 写入失败</td><td>检查 I2C 上拉电阻，AT24C02 WP 引脚不能拉高</td></tr>
+<tr><td>解锁无效</td><td>超时窗口已关闭</td><td>解锁后 3 秒内操作，或持续保持解锁开关</td></tr>
+</table>
+
+<h2>五、生产注意事项</h2>
+
+<div class="highlight danger">
+<strong>🔴 必须修改：</strong>
+<ul>
+    <li><code>psdk_platform.c</code> 中的 <code>serialNumber</code> — 每台设备需要唯一序列号</li>
+    <li>PSDK 开发者信息（App ID / Key / License）</li>
+</ul>
+</div>
+
+<div class="highlight warn">
+<strong>⚠️ 现场调试建议：</strong>
+<ul>
+    <li>首次上电先不接灭火弹，只测舵机和 PSDK 链路</li>
+    <li>确认 PA4 急停信号有效后再进行投弹测试</li>
+    <li>投弹间隔参数建议从 500ms（50×10ms）开始，确认稳定后再缩短</li>
+</ul>
+</div>
+
+<h2>六、分阶段联调策略</h2>
+<p>联调建议分 4 个阶段逐步推进，不要一次性全部接上：</p>
+
+<h3>阶段 1：最小系统验证</h3>
+<div class="card">
+<pre>
+只接：STM32 + 电源 + 调试串口（PA2/PA3）
+验证：
+  ☐ LED 闪烁
+  ☐ 调试串口有启动日志
+  ☐ 168MHz 时钟正常（可用示波器测 MCO 输出）
+通过条件：日志显示 "[BOOT] Clock: 168MHz OK"
+</pre>
+</div>
+
+<h3>阶段 2：I2C 外设验证</h3>
+<div class="card">
+<pre>
+增加接：PCA9685 + AT24C02 + 舵机电源 + 1~2 个舵机
+验证：
+  ☐ PCA9685 初始化成功（日志 "[BOOT] PCA9685 Init OK"）
+  ☐ 舵机上电归位到关角
+  ☐ AT24C02 读取正常（日志 "[BOOT] AT24C02 Read OK"）
+  ☐ 修改参数 → 断电 → 重新上电 → 参数恢复
+排查：若 I2C 失败，先用逻辑分析仪抓 PB6/PB7 确认地址
+</pre>
+</div>
+
+<h3>阶段 3：本地面板验证</h3>
+<div class="card">
+<pre>
+增加接：TM1637 数码管 + 按键
+验证：
+  ☐ 数码管显示默认画面
+  ☐ 4 个按键扫描正确（按键时日志有输出）
+  ☐ 密码→选参数→改参数 流程完整
+  ☐ 面板修改参数后舵机角度实际变化
+</pre>
+</div>
+
+<h3>阶段 4：PSDK + 灭火弹全链路</h3>
+<div class="card">
+<pre>
+增加接：CP2102 + 灭火弹串口 + 测距模块（可选）
+验证：
+  ☐ PSDK 链路建立，遥控器出现 Widget
+  ☐ Widget 解锁 → 单发投弹 → 舵机动作
+  ☐ 灭火弹串口收发正常（示波器抓 PA9）
+  ☐ 急停按钮有效（Widget + PA4 两路）
+  ☐ 浮窗状态实时刷新
+</pre>
+</div>
+
+<h2>七、示波器/逻辑分析仪测量点</h2>
+<table>
+<tr><th>测量点</th><th>引脚</th><th>预期波形</th><th>说明</th></tr>
+<tr><td>心跳 LED</td><td>PD13</td><td>方波 50Hz（10ms 周期翻转）</td><td>确认主循环运行</td></tr>
+<tr><td>I2C 时钟</td><td>PB6</td><td>400KHz SCL 脉冲</td><td>有波形说明 I2C 正在通信</td></tr>
+<tr><td>I2C 数据</td><td>PB7</td><td>数据+ACK 模式</td><td>配合逻辑分析仪解码</td></tr>
+<tr><td>灭火弹串口</td><td>PA9</td><td>9600 UART 波形</td><td>59 54 帧头可识别</td></tr>
+<tr><td>PSDK 串口 TX</td><td>PB10</td><td>460800 高频脉冲</td><td>有波形说明 PSDK 在通信</td></tr>
+<tr><td>蜂鸣器</td><td>PB0</td><td>投弹时短脉冲</td><td>确认告警触发</td></tr>
+<tr><td>急停输入</td><td>PA4</td><td>默认高电平，按下低电平</td><td>检查硬件急停信号</td></tr>
+<tr><td>TM1637 CLK</td><td>PB8</td><td>位操作脉冲序列</td><td>50ms 周期出现一组</td></tr>
+</table>
+
+<h2>八、LED 和蜂鸣器状态含义</h2>
+<table>
+<tr><th>指示元件</th><th>状态</th><th>含义</th></tr>
+<tr><td>PD13 LED</td><td>快闪（10ms）</td><td>系统正常运行</td></tr>
+<tr><td>PD13 LED</td><td>不亮</td><td>系统启动失败或死机</td></tr>
+<tr><td>PD13 LED</td><td>常亮</td><td>主循环卡在某个阻塞函数</td></tr>
+<tr><td>PB0 蜂鸣器</td><td>短鸣 1 声</td><td>执行了一次投弹动作</td></tr>
+<tr><td>PB0 蜂鸣器</td><td>连续急促鸣叫</td><td>急停触发</td></tr>
+<tr><td>PB0 蜂鸣器</td><td>不响</td><td>系统正常待机</td></tr>
+</table>
+
+<h2>九、PSDK 联调专项</h2>
+
+<h3>9.1 PSDK 不出现 Widget 的排查步骤</h3>
+<ol>
+    <li>检查 CP2102 接线（PB10→RXD, PB11←TXD, GND）<strong>是否交叉</strong></li>
+    <li>检查波特率是否为 460800（代码中 USART3 初始化）</li>
+    <li>检查 <code>dji_sdk_app_info.h</code> 中 App ID/Key/License 是否正确</li>
+    <li>在调试串口看是否有 <code>[PSDK] FC connected</code> 日志</li>
+    <li>确认飞控固件版本支持 PSDK 3.x + E-Port Lite</li>
+    <li>在 DJI Assistant 中确认 E-Port 已启用</li>
+</ol>
+
+<h3>9.2 Widget 控件显示但操作无反应</h3>
+<ol>
+    <li>检查 WidgetBridge 的回调函数是否正确注册</li>
+    <li>在调试串口打开事件日志，确认 Widget 值变化能翻译为事件</li>
+    <li>检查是否忘记解锁（投弹操作需要先拨解锁开关）</li>
+</ol>
+
+<h2>十、联调日志记录模板</h2>
+<p>建议联调时按以下格式记录每一步结果，方便追溯：</p>
+<div class="card">
+<pre>
+日期：2024-XX-XX
+设备编号：YT-FC100-XXXX
+固件版本：v2.0 (commit: xxxxxxx)
+
+阶段 1：最小系统
+  LED 闪烁：✅ / ❌
+  调试日志：✅ / ❌（附截图）
+  时钟频率：_____ MHz
+
+阶段 2：I2C 外设
+  PCA9685：✅ / ❌（舵机归位角度：_____°）
+  AT24C02：✅ / ❌（读回参数：_____）
+  参数持久化：✅ / ❌
+
+阶段 3：本地面板
+  显示：✅ / ❌
+  按键：✅ / ❌
+  参数修改：✅ / ❌
+
+阶段 4：全链路
+  PSDK 握手：✅ / ❌（耗时：_____s）
+  Widget 操作：✅ / ❌
+  灭火弹通信：✅ / ❌
+  急停（Widget）：✅ / ❌
+  急停（PA4）：✅ / ❌
+  浮窗：✅ / ❌
+
+备注：
+</pre>
+</div>
+
+<h2>十一、出厂前最终检查清单</h2>
+<ul class="checklist">
+    <li>序列号已修改为唯一值</li>
+    <li>PSDK App ID/Key/License 已配置</li>
+    <li>所有 16 路舵机归位正常</li>
+    <li>Widget 全部控件功能正常</li>
+    <li>PA4 硬件急停验证通过</li>
+    <li>灭火弹串口收发通过</li>
+    <li>参数断电恢复测试通过</li>
+    <li>舵机电源独立供电已确认（V+ ≠ STM32 VCC）</li>
+    <li>I2C 总线已加 4.7KΩ 上拉电阻</li>
+    <li>所有接线牢固，无虚焊/松动</li>
+    <li>调试串口已断开或绝缘处理</li>
+    <li>固件版本已记录在设备标签上</li>
+</ul>
+
+</div>
+</body>
+</html>

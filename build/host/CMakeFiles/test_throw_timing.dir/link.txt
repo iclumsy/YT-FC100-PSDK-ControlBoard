@@ -1,0 +1,1 @@
+/usr/bin/cc -Wl,-search_paths_first -Wl,-headerpad_max_install_names CMakeFiles/test_throw_timing.dir/test_throw_timing.c.o "CMakeFiles/test_throw_timing.dir/Users/Ditto/Documents/yitong/YT-FC100-PSDK-ControlBoard/App/Service/Src/throw_timing_service.c.o" -o test_throw_timing  -lm

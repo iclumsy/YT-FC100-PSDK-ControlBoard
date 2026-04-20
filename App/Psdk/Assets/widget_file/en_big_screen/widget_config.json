@@ -1,0 +1,44 @@
+{
+  "version": {
+    "major": 1,
+    "minor": 0
+  },
+  "main_interface": {
+    "floating_window": {
+      "is_enable": true
+    },
+    "widget_list": [
+      { "widget_index": 0, "widget_type": "switch", "widget_name": "Arm Throw" },
+      { "widget_index": 1, "widget_type": "button", "widget_name": "Single Throw" },
+      { "widget_index": 2, "widget_type": "switch", "widget_name": "Continuous Throw" },
+      { "widget_index": 3, "widget_type": "button", "widget_name": "E-Stop" }
+    ]
+  },
+  "config_interface": {
+    "widget_list": [
+      { "widget_index": 4, "widget_type": "button", "widget_name": "Open All Doors" },
+      { "widget_index": 5, "widget_type": "button", "widget_name": "Close / Reset" },
+      {
+        "widget_index": 6,
+        "widget_type": "list",
+        "widget_name": "Throw Mode",
+        "list_item": [{ "item_name": "Single" }, { "item_name": "Continuous" }, { "item_name": "Open All" }]
+      },
+      {
+        "widget_index": 7,
+        "widget_type": "list",
+        "widget_name": "Height Source",
+        "list_item": [{ "item_name": "Fixed Time" }, { "item_name": "Height Model" }, { "item_name": "Range Sensor" }, { "item_name": "FC Height" }]
+      },
+      {
+        "widget_index": 8,
+        "widget_type": "list",
+        "widget_name": "Bomb Type",
+        "list_item": [{ "item_name": "YT" }, { "item_name": "LY" }]
+      },
+      { "widget_index": 9, "widget_type": "int_input_box", "widget_name": "Throw Interval", "int_input_box_hint": "unit:10ms" },
+      { "widget_index": 10, "widget_type": "int_input_box", "widget_name": "Detonate Height", "int_input_box_hint": "unit:m" },
+      { "widget_index": 11, "widget_type": "int_input_box", "widget_name": "Safe Distance", "int_input_box_hint": "unit:m" }
+    ]
+  }
+}

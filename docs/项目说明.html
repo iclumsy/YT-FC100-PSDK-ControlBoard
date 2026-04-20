@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>项目说明 — YT-FC100 控制板</title>
+    <style>
+        :root {
+            --bg: #fff;
+            --card: #f6f8fa;
+            --border: #d0d7de;
+            --text: #1f2328;
+            --heading: #1f2328;
+            --accent: #0969da;
+            --green: #1a7f37;
+            --orange: #9a6700;
+            --red: #cf222e
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        img.doc-img {
+            max-width: 100%;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            margin: 16px 0;
+            display: block
+        }
+
+        .img-caption {
+            text-align: center;
+            color: #656d76;
+            font-size: 0.9em;
+            margin-top: -8px;
+            margin-bottom: 16px
+        }
+
+        body {
+            font-family: -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.8;
+            padding: 0
+        }
+
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 40px 24px
+        }
+
+        h1 {
+            color: var(--heading);
+            font-size: 2em;
+            border-bottom: 2px solid var(--accent);
+            padding-bottom: 12px;
+            margin-bottom: 32px
+        }
+
+        h2 {
+            color: var(--accent);
+            font-size: 1.5em;
+            margin: 40px 0 16px;
+            padding-left: 12px;
+            border-left: 4px solid var(--accent)
+        }
+
+        h3 {
+            color: var(--heading);
+            font-size: 1.15em;
+            margin: 24px 0 12px
+        }
+
+        p {
+            margin: 12px 0
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #eef2ff, #dce4f5);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 32px;
+            margin-bottom: 32px;
+            text-align: center
+        }
+
+        .hero h1 {
+            border: none;
+            margin-bottom: 12px;
+            font-size: 1.8em
+        }
+
+        .hero p {
+            font-size: 1.1em;
+            color: #656d76
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 20px;
+            margin: 16px 0
+        }
+
+        .card-title {
+            color: var(--accent);
+            font-weight: 600;
+            font-size: 1.1em;
+            margin-bottom: 8px
+        }
+
+        .highlight {
+            background: #eef1f5;
+            border-left: 4px solid var(--accent);
+            padding: 16px 20px;
+            margin: 16px 0;
+            border-radius: 0 8px 8px 0
+        }
+
+        .warn {
+            border-left-color: var(--orange)
+        }
+
+        .danger {
+            border-left-color: var(--red)
+        }
+
+        .success {
+            border-left-color: var(--green)
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 16px 0
+        }
+
+        th,
+        td {
+            padding: 10px 14px;
+            text-align: left;
+            border: 1px solid var(--border)
+        }
+
+        th {
+            background: #eef1f5;
+            color: var(--accent);
+            font-weight: 600
+        }
+
+        tr:hover {
+            background: rgba(9, 105, 218, 0.04)
+        }
+
+        code {
+            background: #eef1f5;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.9em;
+            color: var(--accent)
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 2px 10px;
+            border-radius: 12px;
+            font-size: 0.85em;
+            font-weight: 600
+        }
+
+        .badge-new {
+            background: rgba(26, 127, 55, 0.1);
+            color: var(--green);
+            border: 1px solid rgba(26, 127, 55, 0.3)
+        }
+
+        .badge-keep {
+            background: rgba(9, 105, 218, 0.1);
+            color: var(--accent);
+            border: 1px solid rgba(9, 105, 218, 0.3)
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px
+        }
+
+        @media(max-width:600px) {
+            .grid {
+                grid-template-columns: 1fr
+            }
+        }
+
+        .module-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 16px
+        }
+
+        .module-card h4 {
+            color: var(--accent);
+            margin-bottom: 6px
+        }
+
+        .module-card .desc {
+            color: #656d76;
+            font-size: 0.95em;
+            margin-bottom: 8px;
+            font-style: italic
+        }
+
+        .toc {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 20px 24px;
+            margin-bottom: 32px
+        }
+
+        .toc a {
+            color: var(--accent);
+            text-decoration: none;
+            display: block;
+            padding: 4px 0
+        }
+
+        .toc a:hover {
+            text-decoration: underline
+        }
+
+        .flow {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin: 12px 0
+        }
+
+        .flow .step {
+            background: var(--card);
+            border: 1px solid var(--border);
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-weight: 600
+        }
+
+        .flow .arrow {
+            color: var(--accent);
+            font-size: 1.2em
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+
+        <div class="hero">
+            <h1>🔥 YT-FC100 控制板（事件驱动架构）</h1>
+            <p>项目说明文档 · 阅读对象：所有项目参与人员</p>
+        </div>
+
+        <div class="toc">
+            <strong>📋 目录</strong>
+            <a href="#what">一、这个项目是做什么的？</a>
+            <a href="#arch">二、系统由哪几部分组成？</a>
+            <a href="#tech">三、用了哪些技术？</a>
+            <a href="#structure">四、源码目录结构</a>
+            <a href="#modules">五、核心业务模块详解</a>
+            <a href="#event">六、事件驱动架构说明</a>
+            <a href="#widget">七、DJI 遥控器 Widget 控件</a>
+        </div>
+
+        <h2 id="what">一、这个项目是做什么的？</h2>
+        <p>这是一套<strong>无人机灭火弹投放控制系统</strong>的固件程序，运行在 STM32F407RGT6 主控芯片上。<br>
+            它的核心任务是：接收来自 <strong>DJI RC Plus 遥控器屏幕</strong>或<strong>本地物理面板</strong>的操作指令，安全、精确地控制 16 路舱门的开闭，完成灭火弹的定时投放。
+        </p>
+
+        <div class="highlight">
+            <strong>💡 一句话概括：</strong>飞手在遥控器屏幕上点"投弹"→ 信号通过 DJI PSDK 链路到达控制板 → 控制板驱动舵机打开对应舱门 → 灭火弹释放。
+        </div>
+
+        <h2 id="arch">二、系统由哪几部分组成？</h2>
+        <img class="doc-img" src="系统架构图.png" alt="系统架构图">
+        <p class="img-caption">▲ 系统整体架构：遥控器 Widget → PSDK → 控制核心 → 执行端</p>
+        <div class="grid">
+            <div class="module-card">
+                <h4>🎮 遥控端（输入）</h4>
+                <div class="desc">DJI RC Plus 遥控器屏幕上的 Widget 控件</div>
+                <p>解锁、投弹、急停、参数调整等操作全部在遥控器大屏上完成。</p>
+            </div>
+            <div class="module-card">
+                <h4>🖥️ 本地面板（输入）</h4>
+                <div class="desc">TM1637 数码管 + 4 个按键</div>
+                <p>保留老控制板的现场操作方式，可独立完成参数查看和修改。</p>
+            </div>
+            <div class="module-card">
+                <h4>🧠 控制核心（处理）</h4>
+                <div class="desc">STM32F407RGT6 + 事件队列 + 状态机</div>
+                <p>所有输入统一翻译为内部事件，由控制核心按安全规则处理。</p>
+            </div>
+            <div class="module-card">
+                <h4>⚙️ 执行端（输出）</h4>
+                <div class="desc">PCA9685 16 路 PWM → 舵机 → 舱门</div>
+                <p>状态机决定开关 → 调度器查通道映射表 → 写 PWM 到 PCA9685。</p>
+            </div>
+        </div>
+
+        <h2 id="tech">三、用了哪些技术？</h2>
+        <table>
+            <tr>
+                <th>部件</th>
+                <th>型号/技术</th>
+                <th>说明</th>
+            </tr>
+            <tr>
+                <td>主控芯片</td>
+                <td>STM32F407RGT6</td>
+                <td>ARM Cortex-M4，168 MHz，512KB Flash</td>
+            </tr>
+            <tr>
+                <td>舵机驱动</td>
+                <td>PCA9685</td>
+                <td>I2C 控制的 16 路 PWM 发生器，50 Hz</td>
+            </tr>
+            <tr>
+                <td>参数存储</td>
+                <td>AT24C02</td>
+                <td>I2C EEPROM，64 字节，断电不丢失</td>
+            </tr>
+            <tr>
+                <td>本地显示</td>
+                <td>TM1637</td>
+                <td>6 位数码管 + 按键扫描</td>
+            </tr>
+            <tr>
+                <td>灭火弹通信</td>
+                <td>USART1 半双工 9600</td>
+                <td>0x59 0x54 帧头，完全兼容旧协议</td>
+            </tr>
+            <tr>
+                <td>PSDK 链路</td>
+                <td>USART3 → CP2102 → E-Port</td>
+                <td>460800 bps，Widget 控件入口</td>
+            </tr>
+            <tr>
+                <td>高度来源</td>
+                <td>UART4 + PSDK FC 订阅</td>
+                <td>支持激光/毫米波/飞控气压计高度</td>
+            </tr>
+            <tr>
+                <td>构建系统</td>
+                <td>ARM GCC + CMake</td>
+                <td>跨平台编译，C11 标准</td>
+            </tr>
+        </table>
+
+        <h2 id="structure">四、源码目录结构</h2>
+        <div class="card">
+            <pre>
+others/
+├── Core/               ← HAL 初始化（时钟/GPIO/UART/I2C/DMA）
+│   ├── Inc/main.h
+│   └── Src/main.c, gpio.c, usart.c, i2c.c, dma.c, tim.c, freertos.c
+├── App/
+│   ├── Bsp/            ← 板级驱动（PCA9685/AT24C02/TM1637/引脚映射）
+│   ├── Common/         ← 公共类型（事件定义/参数体系/状态快照）
+│   ├── Protocol/       ← 灭火弹通信协议（编码/解码/高度帧解析）
+│   ├── Service/        ← 业务核心（控制运行时/舱门状态机/安全/参数/投弹时序/舵机调度/状态服务）
+│   ├── Psdk/           ← PSDK 集成（Widget 桥接/平台适配/HAL 端口/FC 订阅）
+│   └── Ui/             ← 本地面板 UI 状态机
+├── ThirdParty/         ← DJI Payload-SDK + miniclib
+├── project/armgcc/     ← CMake 构建配置
+└── docs/               ← 本文档
+</pre>
+        </div>
+
+        <h2 id="modules">五、核心业务模块详解</h2>
+
+        <div class="grid">
+            <div class="module-card">
+                <h4>🚪 door_state_machine.c</h4>
+                <div class="desc">舱门有限状态机</div>
+                <p>管理 16 个舱门的开/关/保持/轮转。支持单发、连发、全开、全关、急停 5 种模式。</p>
+            </div>
+            <div class="module-card">
+                <h4>🛡️ safety_service.c</h4>
+                <div class="desc">安全许可管理</div>
+                <p>带超时窗口的解锁机制。解锁后 3 秒内可执行危险动作，超时自动锁定。</p>
+            </div>
+            <div class="module-card">
+                <h4>📦 control_app.c</h4>
+                <div class="desc">业务总控</div>
+                <p>事件消费者：从队列取出事件 → 安全校验 → 推进状态机 → 生成协议帧 → 刷新状态快照。</p>
+            </div>
+            <div class="module-card">
+                <h4>🔧 control_runtime.c</h4>
+                <div class="desc">运行时总装</div>
+                <p>将 Widget、面板、串口、PSDK、PCA9685、EEPROM 全部串联为一个完整系统。</p>
+            </div>
+            <div class="module-card">
+                <h4>📡 bomb_protocol.c</h4>
+                <div class="desc">灭火弹协议编解码</div>
+                <p>完全保留旧协议：59 54 05 Src Cmd ValH ValL CS，8 字节定长帧。</p>
+            </div>
+            <div class="module-card">
+                <h4>📏 height_source_service.c</h4>
+                <div class="desc">多源高度管理</div>
+                <p>支持外部测距和飞控订阅两种高度源，运行时可在遥控器上一键切换。</p>
+            </div>
+            <div class="module-card">
+                <h4>⏱️ throw_timing_service.c</h4>
+                <div class="desc">投弹时序计算</div>
+                <p>支持固定时间、高度模型和实时高度三种计算方式。基于自由落体公式。</p>
+            </div>
+            <div class="module-card">
+                <h4>🎛️ servo_scheduler.c</h4>
+                <div class="desc">舵机通道调度</div>
+                <p>维护"逻辑门号 → PCA9685 物理通道"映射表。换接线只改一张表。</p>
+            </div>
+        </div>
+
+        <h2 id="event">六、事件驱动架构说明</h2>
+        <p>本方案的核心设计理念是<strong>"所有输入先翻译为统一事件，再由控制核心串行消费"</strong>：</p>
+        <img class="doc-img" src="事件驱动架构图.png" alt="事件驱动架构图">
+        <p class="img-caption">▲ 事件驱动架构：输入翻译 → 统一队列 → 安全校验 → 状态机 → PWM 输出</p>
+
+        <h3>舱门状态机</h3>
+        <img class="doc-img" src="舱门状态机图.png" alt="舱门状态机">
+        <p class="img-caption">▲ 16 个舱门各自独立运行 CLOSED → OPENING → HOLD → CLOSED 状态循环</p>
+
+        <div class="highlight success">
+            <strong>✅ 这种设计的好处：</strong><br>
+            1. 不管操作来自遥控器还是面板，最终经过<strong>同一套安全校验</strong><br>
+            2. Widget 线程和控制逻辑完全解耦，<strong>不存在竞态条件</strong><br>
+            3. 新增控制入口（如外部 API）只需要加一个翻译层，核心不用改
+        </div>
+
+        <h2 id="widget">七、DJI 遥控器 Widget 控件</h2>
+        <img class="doc-img" src="遥控器Widget效果图.png" alt="遥控器Widget效果图">
+        <p class="img-caption">▲ DJI RC Plus 遥控器实际操作界面效果（示意）</p>
+        <p>在 DJI RC Plus 遥控器的大屏上，显示两个区域：</p>
+
+        <h3>主操作区（main_interface）</h3>
+        <table>
+            <tr>
+                <th>控件名</th>
+                <th>类型</th>
+                <th>说明</th>
+            </tr>
+            <tr>
+                <td>投弹解锁</td>
+                <td>开关</td>
+                <td>打开后 3 秒内允许执行投弹</td>
+            </tr>
+            <tr>
+                <td>单发投弹</td>
+                <td>按钮</td>
+                <td>每按一次开一个舱门</td>
+            </tr>
+            <tr>
+                <td>连续投弹</td>
+                <td>开关</td>
+                <td>按间隔自动依次开门</td>
+            </tr>
+            <tr>
+                <td>急停</td>
+                <td>按钮</td>
+                <td>立即关闭所有舱门并锁死</td>
+            </tr>
+        </table>
+
+        <h3>配置区（config_interface）</h3>
+        <table>
+            <tr>
+                <th>控件名</th>
+                <th>类型</th>
+                <th>说明</th>
+            </tr>
+            <tr>
+                <td>全开仓门</td>
+                <td>按钮</td>
+                <td>一次性打开所有舱门</td>
+            </tr>
+            <tr>
+                <td>全关/复位</td>
+                <td>按钮</td>
+                <td>关闭所有舱门并清除投弹队列</td>
+            </tr>
+            <tr>
+                <td>投弹模式</td>
+                <td>下拉列表</td>
+                <td>单发/连续/全开</td>
+            </tr>
+            <tr>
+                <td>高度来源</td>
+                <td>下拉列表</td>
+                <td>固定时间/高度模型/外部测距/飞控高度</td>
+            </tr>
+            <tr>
+                <td>灭火弹类型</td>
+                <td>下拉列表</td>
+                <td>易通/龙翼</td>
+            </tr>
+            <tr>
+                <td>投弹间隔</td>
+                <td>数字输入</td>
+                <td>连续投弹间隔（单位：10ms）</td>
+            </tr>
+            <tr>
+                <td>起爆高度</td>
+                <td>数字输入</td>
+                <td>灭火弹起爆高度（单位：m）</td>
+            </tr>
+            <tr>
+                <td>安全距离</td>
+                <td>数字输入</td>
+                <td>允许投弹的最小飞行高度（单位：m）</td>
+            </tr>
+        </table>
+
+        <p>此外，遥控器屏幕上还有一个<strong>浮窗</strong>（Floating Window），实时显示：PSDK 链路状态、当前高度、计算延时、工作模式、解锁状态、投弹状态、打开舱门数、最近故障。</p>
+
+        <h2 id="schedule">八、任务调度机制</h2>
+        <p>系统采用<strong>合作式调度器</strong>（Cooperative Scheduler），在 <code>freertos.c</code> 中定义任务表，由 SysTick 10ms 节拍驱动：</p>
+
+        <table>
+            <tr>
+                <th>任务名</th>
+                <th>周期</th>
+                <th>职责</th>
+                <th>对应函数</th>
+            </tr>
+            <tr>
+                <td>控制任务</td>
+                <td>10 ms</td>
+                <td>事件消费、安全判定、状态机推进、PCA9685 输出</td>
+                <td><code>RunControlTask()</code></td>
+            </tr>
+            <tr>
+                <td>面板任务</td>
+                <td>50 ms</td>
+                <td>TM1637 按键扫描、显示刷新、参数写回检测</td>
+                <td><code>RunPanelTask()</code></td>
+            </tr>
+            <tr>
+                <td>通信任务</td>
+                <td>10 ms</td>
+                <td>DMA 环形缓冲读取、灭火弹帧发送</td>
+                <td><code>RunCommTask()</code></td>
+            </tr>
+            <tr>
+                <td>存储任务</td>
+                <td>200 ms</td>
+                <td>脏参数按项写回 EEPROM（每次最多写 1 项）</td>
+                <td><code>RunStorageTask()</code></td>
+            </tr>
+            <tr>
+                <td>PSDK 任务</td>
+                <td>100 ms</td>
+                <td>浮窗文本刷新、挂载状态维护</td>
+                <td><code>RunPsdkTask()</code></td>
+            </tr>
+        </table>
+
+        <div class="highlight">
+            <strong>💡 为什么不用抢占式 RTOS？</strong><br>
+            合作式调度器在嵌入式场景中更可预测：每个任务在自己的时间片内执行完毕后主动让出 CPU，不存在上下文切换开销和优先级反转问题。对于灭火弹投放这种对时序有要求但不需要微秒级响应的场景，合作式调度已经足够。
+        </div>
+
+        <h3>执行时序图</h3>
+        <img class="doc-img-full" src="任务调度时序图.png" alt="任务调度时序图">
+
+        <h2 id="params">九、参数体系与 EEPROM 布局</h2>
+
+        <h3>9.1 参数列表</h3>
+        <table>
+            <tr>
+                <th>参数 ID</th>
+                <th>名称</th>
+                <th>默认值</th>
+                <th>单位</th>
+                <th>EEPROM 偏移</th>
+                <th>字节数</th>
+            </tr>
+            <tr>
+                <td>0</td>
+                <td>投弹模式</td>
+                <td>0（单发）</td>
+                <td>—</td>
+                <td>0x00</td>
+                <td>2</td>
+            </tr>
+            <tr>
+                <td>1</td>
+                <td>投弹间隔</td>
+                <td>30</td>
+                <td>×10ms</td>
+                <td>0x02</td>
+                <td>2</td>
+            </tr>
+            <tr>
+                <td>2</td>
+                <td>起爆高度</td>
+                <td>50</td>
+                <td>m</td>
+                <td>0x04</td>
+                <td>2</td>
+            </tr>
+            <tr>
+                <td>3</td>
+                <td>安全距离</td>
+                <td>30</td>
+                <td>m</td>
+                <td>0x06</td>
+                <td>2</td>
+            </tr>
+            <tr>
+                <td>4</td>
+                <td>灭火弹类型</td>
+                <td>0（易通）</td>
+                <td>—</td>
+                <td>0x08</td>
+                <td>2</td>
+            </tr>
+            <tr>
+                <td>5</td>
+                <td>高度来源</td>
+                <td>0（固定时间）</td>
+                <td>—</td>
+                <td>0x0A</td>
+                <td>2</td>
+            </tr>
+            <tr>
+                <td>6</td>
+                <td>舱门保持时间</td>
+                <td>30</td>
+                <td>×10ms</td>
+                <td>0x0C</td>
+                <td>2</td>
+            </tr>
+            <tr>
+                <td>7</td>
+                <td>舵机开角 PWM</td>
+                <td>500</td>
+                <td>tick</td>
+                <td>0x0E</td>
+                <td>2</td>
+            </tr>
+            <tr>
+                <td>8</td>
+                <td>舵机关角 PWM</td>
+                <td>150</td>
+                <td>tick</td>
+                <td>0x10</td>
+                <td>2</td>
+            </tr>
+        </table>
+
+        <h3>9.2 EEPROM 布局（AT24C02，64 字节）</h3>
+        <div class="card">
+            <pre>
+地址    内容              说明
+0x00    参数 0 (2B)       投弹模式
+0x02    参数 1 (2B)       投弹间隔
+0x04    参数 2 (2B)       起爆高度
+...     ...               ...
+0x10    参数 8 (2B)       舵机关角 PWM
+0x12~0x3D  预留           后续扩展
+0x3E    校验字节 (2B)     参数有效标志 0xA55A
+</pre>
+        </div>
+
+        <h3>9.3 参数修改流程</h3>
+        <div class="highlight success">
+            <strong>✅ 按位脏标记机制：</strong><br>
+            1. Widget 或面板修改某个参数 → <code>YtParameters_SetRaw()</code> 设置对应 bit 为脏<br>
+            2. 存储任务（200ms 周期）检查脏位图 → 找到第一个脏 bit<br>
+            3. 只写入该参数对应的 2 字节到 EEPROM（不是全量写回）<br>
+            4. 清除该脏 bit → 下次周期继续检查下一个<br>
+            <strong>好处：</strong>减少 EEPROM 写入量（AT24C02 耐久 100 万次），避免阻塞主循环。
+        </div>
+
+        <h2 id="protocol">十、灭火弹通信协议</h2>
+
+        <h3>10.1 帧格式（与旧系统完全兼容）</h3>
+        <table>
+            <tr>
+                <th>字节位置</th>
+                <th>0</th>
+                <th>1</th>
+                <th>2</th>
+                <th>3</th>
+                <th>4</th>
+                <th>5</th>
+                <th>6</th>
+                <th>7</th>
+            </tr>
+            <tr>
+                <td><strong>内容</strong></td>
+                <td>0x59</td>
+                <td>0x54</td>
+                <td>0x05</td>
+                <td>Src</td>
+                <td>Cmd</td>
+                <td>ValH</td>
+                <td>ValL</td>
+                <td>CS</td>
+            </tr>
+            <tr>
+                <td><strong>含义</strong></td>
+                <td>帧头</td>
+                <td>帧头</td>
+                <td>长度</td>
+                <td>源地址</td>
+                <td>命令</td>
+                <td>值高字节</td>
+                <td>值低字节</td>
+                <td>校验和</td>
+            </tr>
+        </table>
+
+        <h3>10.2 校验和计算</h3>
+        <div class="card">
+            <pre>CS = (Src + Cmd + ValH + ValL) & 0xFF</pre>
+        </div>
+
+        <h3>10.3 常用命令</h3>
+        <table>
+            <tr>
+                <th>Cmd</th>
+                <th>方向</th>
+                <th>说明</th>
+                <th>ValH:ValL</th>
+            </tr>
+            <tr>
+                <td>0x01</td>
+                <td>控制板 → 灭火弹</td>
+                <td>设置起爆高度</td>
+                <td>高度值（大端序）</td>
+            </tr>
+            <tr>
+                <td>0x02</td>
+                <td>控制板 → 灭火弹</td>
+                <td>设置起爆延时</td>
+                <td>延时值（ms）</td>
+            </tr>
+            <tr>
+                <td>0x03</td>
+                <td>控制板 → 灭火弹</td>
+                <td>启动/复位</td>
+                <td>0x0001 / 0x0000</td>
+            </tr>
+            <tr>
+                <td>0x81</td>
+                <td>灭火弹 → 控制板</td>
+                <td>高度回报</td>
+                <td>当前高度（大端序）</td>
+            </tr>
+            <tr>
+                <td>0x82</td>
+                <td>灭火弹 → 控制板</td>
+                <td>状态回报</td>
+                <td>状态码</td>
+            </tr>
+        </table>
+
+        <h3>10.4 半双工收发时序</h3>
+        <img class="doc-img-full" src="半双工收发时序图.png" alt="半双工收发时序图">
+
+        <h2 id="safety">十一、安全逻辑详解</h2>
+
+        <h3>11.1 解锁机制</h3>
+        <p>系统默认处于<strong>锁定状态</strong>，所有危险动作（开门、投弹）被拒绝。必须先拨动遥控器上的"投弹解锁"开关：</p>
+        <img class="doc-img-full" src="安全解锁状态图.png" alt="安全解锁状态图">
+
+        <h3>11.2 急停逻辑</h3>
+        <p>有两个急停入口，任一触发都会立即执行：</p>
+        <table>
+            <tr>
+                <th>入口</th>
+                <th>信号</th>
+                <th>效果</th>
+            </tr>
+            <tr>
+                <td>遥控器急停按钮</td>
+                <td>Widget Button</td>
+                <td>关闭所有舱门 + 锁定 + 清除投弹队列</td>
+            </tr>
+            <tr>
+                <td>硬件急停线</td>
+                <td>PA4 拉低</td>
+                <td>同上，最高优先级，不经事件队列</td>
+            </tr>
+        </table>
+
+        <div class="highlight danger">
+            <strong>🔴 PA4 硬件急停的特殊性：</strong>它在控制任务的 10ms 心跳中<strong>直接采样 GPIO</strong>，不走事件队列。即使软件逻辑卡死，只要 PA4
+            被拉低，舵机仍会在下一个 10ms 心跳关闭。这是最后的安全兜底。
+        </div>
+
+        <h2 id="dma">十二、串口 DMA 收发策略</h2>
+
+        <h3>12.1 环形缓冲接收（零拷贝）</h3>
+        <img class="doc-img-full" src="DMA环形缓冲图.png" alt="DMA环形缓冲图">
+
+        <div class="highlight">
+            <strong>💡 为什么用环形 DMA 而不是中断收字节？</strong><br>
+            1. 9600 波特率下每秒约 960 字节，如果逐字节中断会频繁打断控制任务<br>
+            2. 环形 DMA 完全由硬件搬运，CPU 只在 CommTask 周期中批量处理<br>
+            3. 不需要临界区保护，因为 DMA 写指针和软件读指针天然隔离
+        </div>
+
+        <h3>12.2 半双工发送流程</h3>
+        <img class="doc-img-full" src="半双工发送代码执行流程图.png" alt="半双工发送代码执行流程图">
+
+        <h2 id="timing">十三、投弹时序计算</h2>
+        <p>系统支持 3 种投弹延时计算方式：</p>
+
+        <table>
+            <tr>
+                <th>模式</th>
+                <th>计算方法</th>
+                <th>适用场景</th>
+            </tr>
+            <tr>
+                <td>固定时间</td>
+                <td>用户手动输入延时值</td>
+                <td>固定高度作业</td>
+            </tr>
+            <tr>
+                <td>高度模型</td>
+                <td>t = √(2h/g) × 1000 ms</td>
+                <td>已知精确高度</td>
+            </tr>
+            <tr>
+                <td>实时高度</td>
+                <td>每 100ms 重新计算</td>
+                <td>变化高度作业</td>
+            </tr>
+        </table>
+
+        <h3>自由落体公式</h3>
+        <div class="card">
+            <pre>
+投弹后灭火弹下落时间：
+  t = √(2h / g)
+其中：
+  h = 当前飞行高度（m），来自测距或飞控
+  g = 9.81 m/s²
+  t = 秒，×1000 后转为毫秒发给灭火弹
+
+示例：高度 50m → t = √(100/9.81) ≈ 3.19s → 延时 3190ms
+</pre>
+        </div>
+
+        <h2 id="servo">十四、舵机通道调度</h2>
+        <p><code>ServoScheduler</code> 负责把状态机的"开/关"决策翻译成 PCA9685 的 PWM 值：</p>
+
+        <div class="card">
+            <pre>
+输入：DoorStateMachine.doorStates[16]  → 每个门的状态（CLOSED/OPENING/HOLD）
+      参数：openPwm = 500, closePwm = 150
+
+处理逻辑：
+  for (i = 0; i < 16; i++) {
+      physicalChannel = kYtDoorChannelMap[i];  // 逻辑门号 → 物理通道
+      if (doorStates[i] == OPENING || doorStates[i] == HOLD)
+          frame.channelPwm[physicalChannel] = openPwm;   // 开角
+      else
+          frame.channelPwm[physicalChannel] = closePwm;   // 关角
+  }
+
+输出：ServoOutputFrame.channelPwm[16] → 逐通道写入 PCA9685
+</pre>
+        </div>
+
+        <div class="highlight warn">
+            <strong>⚠️ 通道映射表的意义：</strong>实际接线时，舵机可能不是按 0~15 顺序接在 PCA9685 上的（例如为了布线方便
+            交叉排列）。映射表让上层逻辑只关心"逻辑门号"，物理接线变化只需改一张表。
+        </div>
+
+    </div>
+</body>
+
+</html>

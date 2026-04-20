@@ -1,0 +1,198 @@
+Start testing: Mar 26 18:36 CST
+----------------------------------------------------------
+1/13 Testing: test_build_info
+1/13 Test: test_build_info
+Command: "/Users/Ditto/Documents/yitong/YT-FC100-PSDK-ControlBoard/build/host/test_build_info"
+Directory: /Users/Ditto/Documents/yitong/YT-FC100-PSDK-ControlBoard/build/host
+"test_build_info" start time: Mar 26 18:36 CST
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"test_build_info" end time: Mar 26 18:36 CST
+"test_build_info" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/13 Testing: test_board_pinmap
+2/13 Test: test_board_pinmap
+Command: "/Users/Ditto/Documents/yitong/YT-FC100-PSDK-ControlBoard/build/host/test_board_pinmap"
+Directory: /Users/Ditto/Documents/yitong/YT-FC100-PSDK-ControlBoard/build/host
+"test_board_pinmap" start time: Mar 26 18:36 CST
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.48 sec
+----------------------------------------------------------
+Test Passed.
+"test_board_pinmap" end time: Mar 26 18:36 CST
+"test_board_pinmap" time elapsed: 00:00:00
+----------------------------------------------------------
+
+3/13 Testing: test_parameters
+3/13 Test: test_parameters
+Command: "/Users/Ditto/Documents/yitong/YT-FC100-PSDK-ControlBoard/build/host/test_parameters"
+Directory: /Users/Ditto/Documents/yitong/YT-FC100-PSDK-ControlBoard/build/host
+"test_parameters" start time: Mar 26 18:36 CST
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.16 sec
+----------------------------------------------------------
+Test Passed.
+"test_parameters" end time: Mar 26 18:36 CST
+"test_parameters" time elapsed: 00:00:00
+----------------------------------------------------------
+
+4/13 Testing: test_throw_timing
+4/13 Test: test_throw_timing
+Command: "/Users/Ditto/Documents/yitong/YT-FC100-PSDK-ControlBoard/build/host/test_throw_timing"
+Directory: /Users/Ditto/Documents/yitong/YT-FC100-PSDK-ControlBoard/build/host
+"test_throw_timing" start time: Mar 26 18:36 CST
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"test_throw_timing" end time: Mar 26 18:36 CST
+"test_throw_timing" time elapsed: 00:00:00
+----------------------------------------------------------
+
+5/13 Testing: test_safety_service
+5/13 Test: test_safety_service
+Command: "/Users/Ditto/Documents/yitong/YT-FC100-PSDK-ControlBoard/build/host/test_safety_service"
+Directory: /Users/Ditto/Documents/yitong/YT-FC100-PSDK-ControlBoard/build/host
+"test_safety_service" start time: Mar 26 18:36 CST
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"test_safety_service" end time: Mar 26 18:36 CST
+"test_safety_service" time elapsed: 00:00:00
+----------------------------------------------------------
+
+6/13 Testing: test_bomb_protocol
+6/13 Test: test_bomb_protocol
+Command: "/Users/Ditto/Documents/yitong/YT-FC100-PSDK-ControlBoard/build/host/test_bomb_protocol"
+Directory: /Users/Ditto/Documents/yitong/YT-FC100-PSDK-ControlBoard/build/host
+"test_bomb_protocol" start time: Mar 26 18:36 CST
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"test_bomb_protocol" end time: Mar 26 18:36 CST
+"test_bomb_protocol" time elapsed: 00:00:00
+----------------------------------------------------------
+
+7/13 Testing: test_height_sources
+7/13 Test: test_height_sources
+Command: "/Users/Ditto/Documents/yitong/YT-FC100-PSDK-ControlBoard/build/host/test_height_sources"
+Directory: /Users/Ditto/Documents/yitong/YT-FC100-PSDK-ControlBoard/build/host
+"test_height_sources" start time: Mar 26 18:36 CST
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"test_height_sources" end time: Mar 26 18:36 CST
+"test_height_sources" time elapsed: 00:00:00
+----------------------------------------------------------
+
+8/13 Testing: test_door_state_machine
+8/13 Test: test_door_state_machine
+Command: "/Users/Ditto/Documents/yitong/YT-FC100-PSDK-ControlBoard/build/host/test_door_state_machine"
+Directory: /Users/Ditto/Documents/yitong/YT-FC100-PSDK-ControlBoard/build/host
+"test_door_state_machine" start time: Mar 26 18:36 CST
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.37 sec
+----------------------------------------------------------
+Test Passed.
+"test_door_state_machine" end time: Mar 26 18:36 CST
+"test_door_state_machine" time elapsed: 00:00:00
+----------------------------------------------------------
+
+9/13 Testing: test_panel_ui
+9/13 Test: test_panel_ui
+Command: "/Users/Ditto/Documents/yitong/YT-FC100-PSDK-ControlBoard/build/host/test_panel_ui"
+Directory: /Users/Ditto/Documents/yitong/YT-FC100-PSDK-ControlBoard/build/host
+"test_panel_ui" start time: Mar 26 18:36 CST
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.17 sec
+----------------------------------------------------------
+Test Passed.
+"test_panel_ui" end time: Mar 26 18:36 CST
+"test_panel_ui" time elapsed: 00:00:00
+----------------------------------------------------------
+
+10/13 Testing: test_psdk_fc_bridge
+10/13 Test: test_psdk_fc_bridge
+Command: "/Users/Ditto/Documents/yitong/YT-FC100-PSDK-ControlBoard/build/host/test_psdk_fc_bridge"
+Directory: /Users/Ditto/Documents/yitong/YT-FC100-PSDK-ControlBoard/build/host
+"test_psdk_fc_bridge" start time: Mar 26 18:36 CST
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"test_psdk_fc_bridge" end time: Mar 26 18:36 CST
+"test_psdk_fc_bridge" time elapsed: 00:00:00
+----------------------------------------------------------
+
+11/13 Testing: test_widget_bridge
+11/13 Test: test_widget_bridge
+Command: "/Users/Ditto/Documents/yitong/YT-FC100-PSDK-ControlBoard/build/host/test_widget_bridge"
+Directory: /Users/Ditto/Documents/yitong/YT-FC100-PSDK-ControlBoard/build/host
+"test_widget_bridge" start time: Mar 26 18:36 CST
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"test_widget_bridge" end time: Mar 26 18:36 CST
+"test_widget_bridge" time elapsed: 00:00:00
+----------------------------------------------------------
+
+12/13 Testing: test_control_app
+12/13 Test: test_control_app
+Command: "/Users/Ditto/Documents/yitong/YT-FC100-PSDK-ControlBoard/build/host/test_control_app"
+Directory: /Users/Ditto/Documents/yitong/YT-FC100-PSDK-ControlBoard/build/host
+"test_control_app" start time: Mar 26 18:36 CST
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"test_control_app" end time: Mar 26 18:36 CST
+"test_control_app" time elapsed: 00:00:00
+----------------------------------------------------------
+
+13/13 Testing: test_control_runtime
+13/13 Test: test_control_runtime
+Command: "/Users/Ditto/Documents/yitong/YT-FC100-PSDK-ControlBoard/build/host/test_control_runtime"
+Directory: /Users/Ditto/Documents/yitong/YT-FC100-PSDK-ControlBoard/build/host
+"test_control_runtime" start time: Mar 26 18:36 CST
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.15 sec
+----------------------------------------------------------
+Test Passed.
+"test_control_runtime" end time: Mar 26 18:36 CST
+"test_control_runtime" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Mar 26 18:36 CST

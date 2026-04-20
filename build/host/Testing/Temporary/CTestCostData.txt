@@ -1,0 +1,14 @@
+test_board_pinmap 9 0.0536553
+test_parameters 9 0.0174558
+test_throw_timing 9 0.000134065
+test_safety_service 9 0.00016331
+test_bomb_protocol 9 0.000153991
+test_height_sources 9 0.000102301
+test_door_state_machine 9 0.0415305
+test_build_info 8 0.000294083
+test_panel_ui 8 0.0216529
+test_psdk_fc_bridge 9 0.000126819
+test_widget_bridge 8 0.000139276
+test_control_app 7 0.00015044
+test_control_runtime 7 0.0207853
+---

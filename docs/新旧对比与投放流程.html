@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>新旧对比与投放流程 — YT-FC100</title>
+<style>
+:root{--bg:#fff;--card:#f6f8fa;--border:#d0d7de;--text:#1f2328;--heading:#1f2328;--accent:#0969da;--green:#1a7f37;--orange:#9a6700;--red:#cf222e}
+*{margin:0;padding:0;box-sizing:border-box}
+img.doc-img{max-width:100%;border-radius:8px;border:1px solid var(--border);margin:16px 0;display:block}
+.img-caption{text-align:center;color:#656d76;font-size:0.9em;margin-top:-8px;margin-bottom:16px}
+body{font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;background:var(--bg);color:var(--text);line-height:1.8;padding:0}
+.container{max-width:960px;margin:0 auto;padding:40px 24px}
+h1{color:var(--heading);font-size:2em;border-bottom:2px solid var(--accent);padding-bottom:12px;margin-bottom:32px}
+h2{color:var(--accent);font-size:1.5em;margin:40px 0 16px;padding-left:12px;border-left:4px solid var(--accent)}
+h3{color:var(--heading);font-size:1.15em;margin:24px 0 12px}
+p{margin:12px 0}
+.hero{background:linear-gradient(135deg,#eef2ff,#dce4f5);border:1px solid var(--border);border-radius:12px;padding:32px;margin-bottom:32px;text-align:center}
+.hero h1{border:none;margin-bottom:12px;font-size:1.8em}
+.hero p{font-size:1.1em;color:#656d76}
+.card{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:20px;margin:16px 0}
+.highlight{background:#eef1f5;border-left:4px solid var(--accent);padding:16px 20px;margin:16px 0;border-radius:0 8px 8px 0}
+.warn{border-left-color:var(--orange)}
+.danger{border-left-color:var(--red)}
+.success{border-left-color:var(--green)}
+table{width:100%;border-collapse:collapse;margin:16px 0}
+th,td{padding:10px 14px;text-align:left;border:1px solid var(--border)}
+th{background:#eef1f5;color:var(--accent);font-weight:600}
+tr:hover{background:rgba(9,105,218,0.04)}
+code{background:#eef1f5;padding:2px 6px;border-radius:4px;font-family:monospace;font-size:0.9em;color:var(--accent)}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+@media(max-width:600px){.vs{grid-template-columns:1fr}}
+.vs-old,.vs-new{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:16px}
+.vs-old h4{color:var(--orange)}
+.vs-new h4{color:var(--green)}
+.flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0}
+.flow .step{background:var(--card);border:1px solid var(--border);padding:8px 16px;border-radius:8px;font-weight:600;font-size:0.95em}
+.flow .arrow{color:var(--accent);font-size:1.2em}
+ol{margin:12px 0 12px 24px}
+ol li{margin:8px 0}
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="hero">
+    <h1>📊 新旧对比与投放流程说明</h1>
+    <p>从旧裸机到新事件驱动架构的全面对比</p>
+</div>
+
+<h2>一、新旧架构对比</h2>
+<img class="doc-img" src="新旧方案对比图.png" alt="新旧方案对比">
+<p class="img-caption">▲ 旧方案（裸机轮询）→ 新方案（事件驱动+PSDK）升级对比</p>
+
+<div class="vs">
+    <div class="vs-old">
+        <h4>🕰️ 旧方案（STM32F103 裸机）</h4>
+        <ul>
+            <li>主控：STM32F103C8T6（72 MHz）</li>
+            <li>驱动方式：裸机 while(1) 轮询</li>
+            <li>控制入口：仅物理面板按键</li>
+            <li>参数修改：面板 + 灭火弹串口</li>
+            <li>高度来源：仅外部测距模块</li>
+            <li>舱门控制：直接操作 PCA9685</li>
+            <li>无远程控制能力</li>
+        </ul>
+    </div>
+    <div class="vs-new">
+        <h4>🚀 新方案（STM32F407 + 事件驱动）</h4>
+        <ul>
+            <li>主控：STM32F407RGT6（168 MHz）</li>
+            <li>驱动方式：合作式调度器 + 任务表</li>
+            <li>控制入口：遥控器 Widget + 物理面板</li>
+            <li>参数修改：Widget + 面板 + EEPROM</li>
+            <li>高度来源：外部测距 + 飞控气压计</li>
+            <li>舱门控制：状态机 → 调度器 → PCA9685</li>
+            <li><strong>DJI PSDK 远程控制</strong></li>
+        </ul>
+    </div>
+</div>
+
+<h2>二、核心变化总结</h2>
+<table>
+<tr><th>维度</th><th>旧方案</th><th>新方案</th><th>变化</th></tr>
+<tr><td>控制入口</td><td>1 个（面板）</td><td>2 个（遥控器 + 面板）</td><td>🆕 新增</td></tr>
+<tr><td>安全机制</td><td>距离自动解锁</td><td>手动解锁 + 3s 超时窗口</td><td>🔄 增强</td></tr>
+<tr><td>舱门管理</td><td>函数式直接控制</td><td>有限状态机</td><td>🔄 重构</td></tr>
+<tr><td>参数管理</td><td>全量写回 EEPROM</td><td>按位脏标记 + 单项写回</td><td>🔄 优化</td></tr>
+<tr><td>灭火弹协议</td><td>59 54 帧头</td><td>59 54 帧头（完全不变）</td><td>✅ 兼容</td></tr>
+<tr><td>高度源</td><td>仅外部测距</td><td>外部测距 + 飞控订阅</td><td>🆕 新增</td></tr>
+<tr><td>浮窗状态</td><td>无</td><td>遥控器实时状态显示</td><td>🆕 新增</td></tr>
+</table>
+
+<h2>三、新方案投放流程（遥控器操作）</h2>
+<img class="doc-img" src="投放作业流程图.png" alt="投放作业流程">
+<p class="img-caption">▲ 无人机灭火弹投放作业完整流程（含急停分支）</p>
+
+<h3>步骤详解</h3>
+<ol>
+    <li><strong>上电自检</strong> — 控制板通电后自动初始化：168 MHz 时钟 → GPIO → I2C → UART → PCA9685 归位 → EEPROM 读参数 → DMA 启动</li>
+    <li><strong>PSDK 链路建立</strong> — 控制板通过 USART3 → CP2102 → E-Port Lite 与飞控握手，遥控器屏幕上出现 Widget 控件</li>
+    <li><strong>参数确认</strong> — 在遥控器配置区检查/调整：投弹模式、间隔、起爆高度、高度来源等</li>
+    <li><strong>起飞到作业高度</strong> — 浮窗实时显示当前高度和计算延时</li>
+    <li><strong>解锁</strong> — 拨动"投弹解锁"开关，系统进入 3 秒危险动作许可窗口</li>
+    <li><strong>投弹</strong> — 按"单发投弹"按钮或打开"连续投弹"开关
+        <div class="flow">
+            <div class="step">按下按钮</div>
+            <span class="arrow">→</span>
+            <div class="step">Widget 翻译为事件</div>
+            <span class="arrow">→</span>
+            <div class="step">安全校验通过</div>
+            <span class="arrow">→</span>
+            <div class="step">状态机开门</div>
+            <span class="arrow">→</span>
+            <div class="step">PCA9685 输出 PWM</div>
+            <span class="arrow">→</span>
+            <div class="step">舵机打开舱门</div>
+        </div>
+    </li>
+    <li><strong>保持→自动关门</strong> — 舱门打开后保持设定时间（默认 300ms），计时结束自动关闭</li>
+    <li><strong>急停（如需）</strong> — 按"急停"按钮，立即关闭所有舱门，系统进入停止态，需重新解锁才能恢复</li>
+</ol>
+
+<h3>投放流程图</h3>
+<img class="doc-img-full" src="投放流程图.png" alt="投放操作全流程">
+
+<h2>四、面板操作流程（保留）</h2>
+<p>面板操作方式与旧控制板完全一致：</p>
+<ol>
+    <li>上电 → 数码管显示默认画面（显示 <code>dA0000</code>）</li>
+    <li>按 OK → 进入密码模式（显示 <code>------</code>）</li>
+    <li>按上键 3 次 → 密码通过（显示 <code>PASS</code> 闪烁 1 秒）</li>
+    <li>上/下键选择参数编号（显示 <code>P0 xxxx</code>）→ OK 进入编辑</li>
+    <li>上/下键调整数值（数值闪烁）→ OK 确认保存</li>
+    <li>参数自动标记为脏 → 后台 200ms 周期写回 EEPROM</li>
+</ol>
+
+<h3>面板状态机流程</h3>
+<img class="doc-img-full" src="面板状态机图.png" alt="面板状态机图">
+
+<h2>五、三种投弹模式详解</h2>
+
+<h3>5.1 单发模式</h3>
+<p>每按一次"单发投弹"按钮，按顺序打开<strong>下一个未投弹的舱门</strong>：</p>
+<div class="card">
+<pre>
+第 1 次按下 → 门 0 打开 → 保持 300ms → 自动关闭
+第 2 次按下 → 门 1 打开 → 保持 300ms → 自动关闭
+...
+第 16 次按下 → 门 15 打开 → 保持 300ms → 自动关闭
+第 17 次按下 → 无效（所有门已投弹完毕）
+</pre>
+</div>
+
+<h3>5.2 连续模式</h3>
+<p>打开"连续投弹"开关后，系统按设定间隔<strong>自动依次打开舱门</strong>：</p>
+<img class="doc-img-full" src="连续投弹时序图.png" alt="连续投弹模式时序图">
+
+<h3>5.3 全开模式</h3>
+<p>按"全开仓门"按钮，<strong>同时</strong>打开所有 16 个舱门：</p>
+<div class="card">
+<pre>
+t=0ms     门 0~15 同时打开
+t=300ms   门 0~15 同时关闭（保持时间到期）
+</pre>
+</div>
+
+<div class="highlight warn">
+<strong>⚠️ 全开模式的电流冲击：</strong>16 个舵机同时动作瞬间电流可达 5~8A，确保舵机电源（PCA9685 V+ 端）能承受。建议使用独立 5V/10A 电源供舵机。
+</div>
+
+<h2>六、连续投弹内部时序</h2>
+<p>连续投弹不是简单的定时器，而是<strong>状态机级联驱动</strong>：</p>
+<img class="doc-img-full" src="连续投弹内部逻辑图.png" alt="连续投弹内部驱动逻辑">
+
+<h2>七、高度源切换逻辑</h2>
+<table>
+<tr><th>高度源</th><th>数据入口</th><th>更新频率</th><th>精度</th><th>适用场景</th></tr>
+<tr><td>固定时间</td><td>无（用户输入延时值）</td><td>—</td><td>—</td><td>训练/测试</td></tr>
+<tr><td>高度模型</td><td>Widget 输入固定高度</td><td>—</td><td>手动</td><td>已知高度</td></tr>
+<tr><td>外部测距</td><td>UART4 测距模块</td><td>10~20 Hz</td><td>±5 cm</td><td>低空精确投放</td></tr>
+<tr><td>飞控高度</td><td>PSDK FC Subscription</td><td>50 Hz</td><td>±1 m</td><td>高空/GPS辅助</td></tr>
+</table>
+
+<div class="highlight">
+<strong>💡 切换方式：</strong>在遥控器配置区的"高度来源"下拉列表中选择即可。切换后浮窗立即显示对应来源的高度值，并重新计算投弹延时。
+</div>
+
+<h2>八、异常处理与恢复</h2>
+<table>
+<tr><th>异常场景</th><th>系统行为</th><th>恢复方法</th></tr>
+<tr><td>PSDK 链路断开</td><td>浮窗显示"PSDK:LOST"，Widget 无法操作</td><td>检查 CP2102 接线，等待自动重连</td></tr>
+<tr><td>灭火弹无回包</td><td>浮窗显示通信超时计数增加</td><td>检查 USART1 半双工连接</td></tr>
+<tr><td>测距模块无数据</td><td>高度显示冻结在最后一次值</td><td>切换到飞控高度源</td></tr>
+<tr><td>EEPROM 写入失败</td><td>脏标记保持，下次周期重试</td><td>检查 I2C 连接</td></tr>
+<tr><td>投弹未解锁</td><td>操作被静默拒绝，无任何反应</td><td>先拨解锁开关</td></tr>
+<tr><td>PA4 硬件急停触发</td><td>全门关闭 + 锁定 + 蜂鸣器响</td><td>松开急停按钮 + 重新解锁</td></tr>
+</table>
+
+<h2>九、设计理念总结</h2>
+<div class="highlight success">
+<strong>✅ 新方案的核心设计原则：</strong><br><br>
+<strong>1. 单一事件入口</strong> — 不管操作来自遥控器还是面板，最终统一翻译为内部事件，由同一个 ControlApp 消费。这确保了：所有操作经过同一套安全校验，不存在绕过。<br><br>
+<strong>2. 状态机管理</strong> — 16 个舱门各自独立运行 CLOSED→OPENING→HOLD→CLOSED 状态循环，不存在全局锁或全局状态冲突。<br><br>
+<strong>3. 硬件直通急停</strong> — PA4 硬件急停不经事件队列，直接在 10ms 心跳中采样和执行，即使软件卡死也能可靠关门。<br><br>
+<strong>4. 职责分离</strong> — Widget 只负责翻译，ControlApp 只负责决策，ServoScheduler 只负责映射，PCA9685 只负责输出。每层出问题只影响一层。<br><br>
+<strong>5. 协议兼容</strong> — 灭火弹协议帧格式完全不变（0x59 0x54 帧头），老灭火弹可以直接接入。
+</div>
+
+</div>
+</body>
+</html>

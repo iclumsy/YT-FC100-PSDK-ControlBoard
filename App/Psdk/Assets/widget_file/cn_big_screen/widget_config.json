@@ -1,0 +1,44 @@
+{
+  "version": {
+    "major": 1,
+    "minor": 0
+  },
+  "main_interface": {
+    "floating_window": {
+      "is_enable": true
+    },
+    "widget_list": [
+      { "widget_index": 0, "widget_type": "switch", "widget_name": "投弹解锁" },
+      { "widget_index": 1, "widget_type": "button", "widget_name": "单发投弹" },
+      { "widget_index": 2, "widget_type": "switch", "widget_name": "连续投弹" },
+      { "widget_index": 3, "widget_type": "button", "widget_name": "急停" }
+    ]
+  },
+  "config_interface": {
+    "widget_list": [
+      { "widget_index": 4, "widget_type": "button", "widget_name": "全开仓门" },
+      { "widget_index": 5, "widget_type": "button", "widget_name": "全关/复位" },
+      {
+        "widget_index": 6,
+        "widget_type": "list",
+        "widget_name": "投弹模式",
+        "list_item": [{ "item_name": "单发" }, { "item_name": "连续" }, { "item_name": "全开" }]
+      },
+      {
+        "widget_index": 7,
+        "widget_type": "list",
+        "widget_name": "高度来源",
+        "list_item": [{ "item_name": "固定时间" }, { "item_name": "高度模型" }, { "item_name": "外部测距" }, { "item_name": "飞控高度" }]
+      },
+      {
+        "widget_index": 8,
+        "widget_type": "list",
+        "widget_name": "灭火弹类型",
+        "list_item": [{ "item_name": "易通" }, { "item_name": "龙翼" }]
+      },
+      { "widget_index": 9, "widget_type": "int_input_box", "widget_name": "投弹间隔", "int_input_box_hint": "unit:10ms" },
+      { "widget_index": 10, "widget_type": "int_input_box", "widget_name": "起爆高度", "int_input_box_hint": "unit:m" },
+      { "widget_index": 11, "widget_type": "int_input_box", "widget_name": "安全距离", "int_input_box_hint": "unit:m" }
+    ]
+  }
+}

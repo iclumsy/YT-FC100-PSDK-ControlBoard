@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>接线与部署说明 — YT-FC100</title>
+<style>
+:root{--bg:#fff;--card:#f6f8fa;--border:#d0d7de;--text:#1f2328;--heading:#1f2328;--accent:#0969da;--green:#1a7f37;--orange:#9a6700;--red:#cf222e}
+*{margin:0;padding:0;box-sizing:border-box}
+img.doc-img{max-width:100%;border-radius:8px;border:1px solid var(--border);margin:16px 0;display:block}
+img.doc-img-full{width:100%;max-width:none;border-radius:8px;border:1px solid var(--border);margin:16px 0;display:block}
+.img-caption{text-align:center;color:#656d76;font-size:0.9em;margin-top:-8px;margin-bottom:16px}
+body{font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;background:var(--bg);color:var(--text);line-height:1.8;padding:0}
+.container{max-width:960px;margin:0 auto;padding:40px 24px}
+h1{color:var(--heading);font-size:2em;border-bottom:2px solid var(--accent);padding-bottom:12px;margin-bottom:32px}
+h2{color:var(--accent);font-size:1.5em;margin:40px 0 16px;padding-left:12px;border-left:4px solid var(--accent)}
+h3{color:var(--heading);font-size:1.15em;margin:24px 0 12px}
+p{margin:12px 0}
+.hero{background:linear-gradient(135deg,#eef2ff,#dce4f5);border:1px solid var(--border);border-radius:12px;padding:32px;margin-bottom:32px;text-align:center}
+.hero h1{border:none;margin-bottom:12px;font-size:1.8em}
+.hero p{font-size:1.1em;color:#656d76}
+.card{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:20px;margin:16px 0}
+.highlight{background:#eef1f5;border-left:4px solid var(--accent);padding:16px 20px;margin:16px 0;border-radius:0 8px 8px 0}
+.warn{border-left-color:var(--orange)}
+.danger{border-left-color:var(--red)}
+.success{border-left-color:var(--green)}
+table{width:100%;border-collapse:collapse;margin:16px 0}
+th,td{padding:10px 14px;text-align:left;border:1px solid var(--border)}
+th{background:#eef1f5;color:var(--accent);font-weight:600}
+tr:hover{background:rgba(9,105,218,0.04)}
+code{background:#eef1f5;padding:2px 6px;border-radius:4px;font-family:monospace;font-size:0.9em;color:var(--accent)}
+pre{background:#eef1f5;border:1px solid var(--border);border-radius:8px;padding:16px;overflow-x:auto;font-size:0.9em;margin:16px 0}
+ol{margin:12px 0 12px 24px}
+ol li{margin:8px 0}
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="hero">
+    <h1>🔌 接线与部署说明</h1>
+    <p>从打线到烧录的完整部署指南</p>
+</div>
+
+<h2>一、引脚总表</h2>
+<img class="doc-img" src="接线示意图.png" alt="接线示意图">
+<p class="img-caption">▲ STM32F407 全部外设引脚连接示意图</p>
+
+<h3>1.1 UART 通信接口</h3>
+<table>
+<tr><th>外设</th><th>TX 引脚</th><th>RX 引脚</th><th>波特率</th><th>说明</th></tr>
+<tr><td>USART1 灭火弹</td><td>PA9</td><td>PA9（半双工）</td><td>9600</td><td>单线半双工，接灭火弹侧</td></tr>
+<tr><td>USART2 调试</td><td>PA2</td><td>PA3</td><td>921600</td><td>USB-TTL 接电脑调试</td></tr>
+<tr><td>USART3 PSDK</td><td>PB10</td><td>PB11</td><td>460800</td><td>→ CP2102 → FC100 E-Port Lite</td></tr>
+<tr><td>UART4 测距</td><td>PC10</td><td>PC11</td><td>115200</td><td>外部激光/毫米波测距模块</td></tr>
+<tr><td>UART5 RS485</td><td>PC12</td><td>PD2</td><td>9600</td><td>预留，接 RS485 收发器</td></tr>
+</table>
+
+<h3>1.2 I2C 总线</h3>
+<table>
+<tr><th>信号</th><th>引脚</th><th>说明</th></tr>
+<tr><td>I2C1_SCL</td><td>PB6</td><td>AT24C02 + PCA9685 共用</td></tr>
+<tr><td>I2C1_SDA</td><td>PB7</td><td>AT24C02 + PCA9685 共用</td></tr>
+</table>
+<div class="highlight warn">
+<strong>⚠️ I2C 注意：</strong>AT24C02（地址 0x50）和 PCA9685（地址 0x40）共享一条 I2C 总线。确保线束上有 4.7KΩ 上拉电阻。
+</div>
+
+<h3>1.3 TM1637 数码管</h3>
+<table>
+<tr><th>信号</th><th>引脚</th><th>说明</th></tr>
+<tr><td>CLK</td><td>PB8</td><td>开漏输出，已内部上拉</td></tr>
+<tr><td>SDA</td><td>PB9</td><td>开漏输出，已内部上拉</td></tr>
+</table>
+
+<h3>1.4 功能引脚</h3>
+<table>
+<tr><th>引脚</th><th>功能</th><th>方向</th><th>说明</th></tr>
+<tr><td>PA4</td><td>急停/复位输入</td><td>输入上拉</td><td>拉低触发急停</td></tr>
+<tr><td>PA5~PA7</td><td>预留输入</td><td>输入上拉</td><td>面板扩展预留</td></tr>
+<tr><td>PB0</td><td>蜂鸣器</td><td>推挽输出</td><td>投弹/告警提示音</td></tr>
+<tr><td>PB1</td><td>状态输出</td><td>推挽输出</td><td>外部状态灯</td></tr>
+<tr><td>PB2</td><td>RS485 方向</td><td>推挽输出</td><td>高=发送，低=接收</td></tr>
+<tr><td>PD13</td><td>心跳 LED</td><td>推挽输出</td><td>10ms 翻转</td></tr>
+</table>
+
+<h2>二、PSDK 链路接线</h2>
+<img class="doc-img-full" src="PSDK链路接线图.png" alt="PSDK链路接线图">
+<p class="img-caption">▲ STM32F407 → CP2102 → DJI FC100 E-Port Lite 完整链路</p>
+
+<div class="highlight">
+<strong>💡 CP2102 只需接 3 根线：</strong><br>
+① PB10 (TX) → CP2102 RXD（交叉）<br>
+② PB11 (RX) ← CP2102 TXD（交叉）<br>
+③ GND → GND（共地）<br>
+CP2102 的 VCC <strong>不用接</strong>，它从 USB 端（E-Port Lite）自行取电。
+</div>
+
+<h2>三、舵机接线（PCA9685 通道映射）</h2>
+<p>PCA9685 有 16 路 PWM 输出（CH0~CH15）。逻辑门号到物理通道的映射如下：</p>
+<table>
+<tr><th>逻辑门号</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td><td>13</td><td>14</td><td>15</td></tr>
+<tr><th>PCA9685 CH</th><td>0</td><td>15</td><td>1</td><td>14</td><td>2</td><td>13</td><td>3</td><td>12</td><td>7</td><td>8</td><td>11</td><td>4</td><td>10</td><td>5</td><td>9</td><td>6</td></tr>
+</table>
+<div class="highlight warn">
+<strong>⚠️ 如果现场重新排线：</strong>只需修改 <code>servo_scheduler.c</code> 中的 <code>kYtDoorChannelMap[]</code> 表，不要修改上层投放逻辑。
+</div>
+
+<h2>四、编译与烧录</h2>
+
+<h3>4.1 使用 ARM GCC + CMake 编译</h3>
+<pre>
+# 安装工具链
+brew install arm-none-eabi-gcc cmake
+
+# 编译
+cd others/project/armgcc
+mkdir -p build && cd build
+cmake -DCMAKE_TOOLCHAIN_FILE=../toolchain-arm-none-eabi.cmake ..
+make -j$(nproc)
+
+# 生成 .hex 和 .bin 在 build/ 目录下
+</pre>
+
+<h3>4.2 使用 ST-Link 烧录</h3>
+<pre>
+# 通过 OpenOCD
+openocd -f interface/stlink.cfg -f target/stm32f4x.cfg \
+  -c "program build/yt_fc100_psdk_control_board.elf verify reset exit"
+
+# 或使用 STM32CubeProgrammer GUI 工具
+</pre>
+
+<h3>4.3 PSDK 开发者配置</h3>
+<div class="highlight danger">
+<strong>🔴 必须操作：</strong>首次编译前需在 PSDK 配置中填入有效的 DJI 开发者账号信息（App ID / App Key / App License）。具体文件位置取决于 PSDK 版本，通常在 <code>dji_sdk_app_info.h</code> 中。
+</div>
+
+<h2>五、电源说明</h2>
+<table>
+<tr><th>供电对象</th><th>电压</th><th>来源</th><th>峰值电流</th></tr>
+<tr><td>STM32F407</td><td>3.3V</td><td>板载 LDO 或外部 3.3V</td><td>~100 mA</td></tr>
+<tr><td>PCA9685 逻辑</td><td>3.3V</td><td>与 STM32 共用</td><td>~10 mA</td></tr>
+<tr><td>PCA9685 舵机（V+）</td><td>5~6V</td><td>⚠ 必须独立供电</td><td>5~10A（16 舵机同时）</td></tr>
+<tr><td>TM1637</td><td>5V</td><td>与板载 5V 共用</td><td>~80 mA</td></tr>
+<tr><td>CP2102</td><td>从 USB 取电</td><td>E-Port Lite USB 供电</td><td>~30 mA</td></tr>
+</table>
+
+<div class="highlight danger">
+<strong>🔴 舵机供电关键：</strong>PCA9685 的 V+ 端子<strong>必须独立供电 5~6V/10A</strong>，不能从 STM32 的 5V 取电！16 个舵机同时动作瞬间电流可达 8A，若供电不足会导致 STM32 复位。
+</div>
+
+<h2>六、PCA9685 舵机控制细节</h2>
+
+<h3>6.1 I2C 初始化</h3>
+<img class="doc-img-full" src="PCA9685上电初始化时序图.png" alt="PCA9685上电初始化时序图">
+
+<h3>6.2 PWM 值含义</h3>
+<table>
+<tr><th>参数</th><th>PWM 值（tick）</th><th>对应脉宽</th><th>舵机角度</th></tr>
+<tr><td>关角（默认）</td><td>150</td><td>~0.73 ms</td><td>~6°</td></tr>
+<tr><td>开角（默认）</td><td>500</td><td>~2.44 ms</td><td>~180°</td></tr>
+</table>
+<p>PWM 到脉宽的换算：脉宽 = (tick / 4096) × 20ms。50Hz PWM 周期 = 20ms，4096 step 分辨率。</p>
+
+<h2>七、I2C 总线注意事项</h2>
+<table>
+<tr><th>项目</th><th>要求</th></tr>
+<tr><td>上拉电阻</td><td>SDA/SCL 各接 4.7KΩ 到 VCC（3.3V）</td></tr>
+<tr><td>总线长度</td><td>≤ 30cm（超过建议降低速率到 100KHz）</td></tr>
+<tr><td>设备地址</td><td>AT24C02: 0x50, PCA9685: 0x40</td></tr>
+<tr><td>总线速率</td><td>400 KHz（Fast Mode）</td></tr>
+<tr><td>共用冲突</td><td>AT24C02 写入时 PCA9685 通信可能阻塞，但写入仅 200ms 一次，影响极小</td></tr>
+</table>
+
+<h2>八、调试串口使用方法</h2>
+<p>USART2（PA2/PA3）专门用于调试，波特率 921600。</p>
+
+<h3>接线方法</h3>
+<div class="card">
+<pre>
+STM32 PA2 (TX) ──→ USB-TTL RXD
+STM32 PA3 (RX) ←── USB-TTL TXD
+STM32 GND ──────── USB-TTL GND
+
+推荐工具：CH340 或 CP2102 USB-TTL 模块
+电脑端软件：PuTTY / minicom / screen
+波特率：921600, 8N1
+</pre>
+</div>
+
+<h3>启动日志示例</h3>
+<div class="card">
+<pre>
+[BOOT] YT-FC100 Control Board v2.0
+[BOOT] Clock: 168MHz OK
+[BOOT] GPIO Init OK
+[BOOT] I2C1 Init OK (400KHz)
+[BOOT] PCA9685 Init OK (50Hz, 16ch homed)
+[BOOT] AT24C02 Read OK (params valid, magic=0xA55A)
+[BOOT] USART1 Init OK (9600, HalfDuplex)
+[BOOT] USART3 Init OK (460800, PSDK)
+[BOOT] UART4 Init OK (115200, Ranging)
+[BOOT] DMA RX started (USART1, UART4)
+[BOOT] PSDK Platform Init...
+[PSDK] FC connected, widgets registered
+[BOOT] System ready. Entering scheduler.
+</pre>
+</div>
+
+<h2>九、固件更新流程</h2>
+<ol>
+    <li><strong>准备 ST-Link V2</strong> — 连接到控制板的 SWD 调试口（SWDIO/SWCLK/GND/3.3V）</li>
+    <li><strong>编译固件</strong> — 在电脑上运行 CMake + ARM GCC 编译，生成 .elf / .hex / .bin 文件</li>
+    <li><strong>烧录</strong> — 使用 STM32CubeProgrammer 或 OpenOCD 烧录</li>
+    <li><strong>验证</strong> — 烧录完成后芯片自动复位，检查调试串口有启动日志输出</li>
+    <li><strong>参数恢复</strong> — EEPROM 中的参数<strong>不会被擦除</strong>（固件在 Flash，参数在 I2C EEPROM），更新固件后参数保留</li>
+</ol>
+
+<div class="highlight">
+<strong>💡 无需担心参数丢失：</strong>AT24C02 EEPROM 是独立 I2C 器件，固件烧录只影响 STM32 内部 Flash。除非物理更换 AT24C02 芯片或手动擦除，参数永远不会丢失。
+</div>
+
+<h2>十、信号完整性建议</h2>
+<table>
+<tr><th>信号</th><th>建议</th></tr>
+<tr><td>USART1 灭火弹</td><td>使用屏蔽双绞线，长度 ≤ 2m。半双工单线信号对噪声敏感</td></tr>
+<tr><td>USART3 PSDK</td><td>460800 高速率，CP2102 到 STM32 距离 ≤ 15cm</td></tr>
+<tr><td>I2C 总线</td><td>走线尽量短，远离电机/舵机电源线。加 100nF 旁路电容在 VCC 端</td></tr>
+<tr><td>PA4 急停</td><td>加 100nF 滤波电容防抖动，上拉已在 GPIO 内部配置</td></tr>
+<tr><td>舵机 PWM</td><td>PCA9685 到舵机线束 ≤ 30cm，GND 星形连接</td></tr>
+</table>
+
+</div>
+</body>
+</html>

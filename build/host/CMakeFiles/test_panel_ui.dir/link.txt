@@ -1,0 +1,1 @@
+/usr/bin/cc -Wl,-search_paths_first -Wl,-headerpad_max_install_names CMakeFiles/test_panel_ui.dir/test_panel_ui.c.o "CMakeFiles/test_panel_ui.dir/Users/Ditto/Documents/yitong/YT-FC100-PSDK-ControlBoard/App/Ui/Src/panel_ui.c.o" "CMakeFiles/test_panel_ui.dir/Users/Ditto/Documents/yitong/YT-FC100-PSDK-ControlBoard/App/Bsp/Src/bsp_tm1637.c.o" -o test_panel_ui

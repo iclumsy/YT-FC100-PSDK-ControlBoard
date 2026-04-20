@@ -1,0 +1,1 @@
+/usr/bin/cc -Wl,-search_paths_first -Wl,-headerpad_max_install_names CMakeFiles/test_board_pinmap.dir/test_board_pinmap.c.o "CMakeFiles/test_board_pinmap.dir/Users/Ditto/Documents/yitong/YT-FC100-PSDK-ControlBoard/App/Bsp/Src/board_pinmap.c.o" -o test_board_pinmap
